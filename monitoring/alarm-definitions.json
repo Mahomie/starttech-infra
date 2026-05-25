@@ -1,0 +1,32 @@
+{
+  "alarms": [
+    {
+      "AlarmName": "starttech-high-cpu-alarm",
+      "MetricName": "CPUUtilization",
+      "Namespace": "AWS/EC2",
+      "Threshold": 70,
+      "ComparisonOperator": "GreaterThanThreshold"
+    },
+    {
+      "AlarmName": "starttech-memory-high",
+      "MetricName": "mem_used_percent",
+      "Namespace": "CWAgent",
+      "Threshold": 80,
+      "ComparisonOperator": "GreaterThanThreshold"
+    },
+    {
+      "AlarmName": "starttech-disk-high",
+      "MetricName": "disk_used_percent",
+      "Namespace": "CWAgent",
+      "Threshold": 80,
+      "ComparisonOperator": "GreaterThanThreshold"
+    },
+    {
+      "AlarmName": "starttech-alb-5xx-alarm",
+      "MetricName": "HTTPCode_ELB_5XX_Count",
+      "Namespace": "AWS/ApplicationELB",
+      "Threshold": 5,
+      "ComparisonOperator": "GreaterThanThreshold"
+    }
+  ]
+}

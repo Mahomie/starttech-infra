@@ -1,0 +1,9 @@
+fields @timestamp, @message
+| sort @timestamp desc
+| limit 20
+
+fields @timestamp, @message
+| filter @message like /ERROR/
+
+fields @timestamp, @message
+| stats count() by bin(5m)
