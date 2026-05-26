@@ -109,4 +109,10 @@ resource "aws_autoscaling_group" "asg" {
   }
 
   target_group_arns = [aws_lb_target_group.tg.arn]
+
+  depends_on = [
+    aws_launch_template.app,
+    aws_security_group.ec2_sg,
+    aws_security_group.alb_sg
+  ]
 }
