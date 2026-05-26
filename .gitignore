@@ -1,22 +1,10 @@
-# Terraform
 .terraform/
 *.tfstate
 *.tfstate.backup
-
-# Node
+terraform.tfstate
+terraform.tfstate.backup
+*.pem
 node_modules/
-
-# Logs
-*.log
-
-# Env
-.env
-
-# Docker
-*.tar
-
-# Evidence/screenshots
-*.png
-*.jpg
-*.jpeg
+evidence/
 *.zip
+*.tar.gz
