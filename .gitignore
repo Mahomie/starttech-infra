@@ -6,5 +6,3 @@ terraform.tfstate.backup
 *.pem
 node_modules/
 evidence/
-*.zip
-*.tar.gz
