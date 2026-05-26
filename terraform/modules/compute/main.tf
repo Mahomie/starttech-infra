@@ -17,20 +17,21 @@ resource "aws_security_group" "alb_sg" {
 }
 
 resource "aws_security_group" "ec2_sg" {
-  vpc_id = var.vpc_id
 
   ingress {
-    from_port       = 80
-    to_port         = 80
-    protocol        = "tcp"
-    security_groups = [aws_security_group.alb_sg.id]
-  }
-
-  ingress {
+    description = "SSH access"
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # assessment only
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    description = "HTTP from ALB"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    security_groups = [aws_security_group.alb_sg.id]
   }
 
   egress {
@@ -46,9 +47,12 @@ resource "aws_launch_template" "app" {
   image_id      = var.ami_id
   instance_type = "t2.micro"
 
-  key_name      = var.key_name
+  key_name = var.key_name
 
-  vpc_security_group_ids = [aws_security_group.ec2_sg.id]
+  network_interfaces {
+    associate_public_ip_address = true
+    security_groups             = [aws_security_group.ec2_sg.id]
+  }
 
   user_data = base64encode(<<EOF
 #!/bin/bash
@@ -108,3 +112,6 @@ resource "aws_autoscaling_group" "asg" {
 }
 
 
+resource "aws_internet_gateway" "igw" {
+  vpc_id = aws_vpc.main.id
+}

@@ -10,7 +10,7 @@ module "compute" {
   source         = "./modules/compute"
   vpc_id         = module.networking.vpc_id
   public_subnets = module.networking.public_subnets
-  key_name = var.key_name
+  key_name       = var.key_name
 
   ami_id = "ami-0fc5d935ebf8bc3bc"
 }
