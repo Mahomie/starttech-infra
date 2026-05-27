@@ -1,6 +1,11 @@
-variable "vpc_id" {}
+variable "vpc_id" {
+  description = "VPC ID for compute resources"
+  type        = string
+}
+
 variable "public_subnets" {
-  type = list(string)
+  description = "Public subnet IDs for ALB and ASG"
+  type        = list(string)
 }
 
 variable "ami_id" {
